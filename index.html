@@ -455,7 +455,7 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
 .page > .rules i{position:absolute;display:block;height:1px;background-image:linear-gradient(to right,var(--rule) 50%,transparent 50%);background-size:6px 1px}
 /* on/off chips in Reading settings (Indent paragraphs, Ruled lines): outlined = off, filled = on */
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px}
-.chips.top{padding:0 0 6px}
+.chips.lead{padding:0 0 6px} /* (was "top", which also picked up the library header's background and bottom border) */
 .chip{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--ink);border-radius:999px;font-size:13.6px;font-weight:600;color:var(--ink);cursor:pointer;touch-action:manipulation}
 .chip .ri{width:17px;height:17px;flex:none}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -588,7 +588,7 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
 <dialog id="setDlg">
   <div class="dh"><h2 data-i="settings"></h2><button class="btn plain icon" type="button" data-close data-ia="close"><i data-ic="close-line"></i></button></div>
   <div class="db">
-    <div class="chips top" role="group"><button class="chip" type="button" id="indentBtn"><i data-ic="indent-increase"></i><span data-i="indent"></span></button><button class="chip" type="button" id="ruledBtn"><i data-ic="ruled-lines"></i><span data-i="ruled"></span></button><button class="chip" type="button" id="modeChip"></button></div>
+    <div class="chips lead" role="group"><button class="chip" type="button" id="indentBtn"><i data-ic="indent-increase"></i><span data-i="indent"></span></button><button class="chip" type="button" id="ruledBtn"><i data-ic="ruled-lines"></i><span data-i="ruled"></span></button><button class="chip" type="button" id="modeChip"></button></div>
     <div class="field"><span data-i="font"></span>
       <div class="fontpick">
         <button type="button" class="fontbtn" id="fontBtn" aria-haspopup="listbox" aria-expanded="false"><span id="fontName"></span><i data-ic="arrow-down-s-line"></i></button>
