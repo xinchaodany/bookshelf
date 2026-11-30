@@ -50,7 +50,7 @@ body{
 }
 body[data-rt="paper"]{--rbg:#FFFFFF;--rink:#000000;--rmuted:#333333;--rhl:#D4D4D4}
 body[data-rt="invert"]{--rbg:#000000;--rink:#FFFFFF;--rmuted:#CFCFCF;--rhl:#3D3D3D}
-body[data-rt="soft"]{--rbg:#F4F0E7;--rink:#111111;--rmuted:#777777;--rhl:#E6E1D7}
+body[data-rt="soft"]{--rbg:#E2DED1;--rink:#111111;--rmuted:#6F6A60;--rhl:#DAD2C1}
 body[data-view="reader"]{overflow:hidden;background:var(--rbg)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 body[data-view="reader"]::before{background:var(--rbg)}
@@ -335,7 +335,7 @@ dialog{border-radius:28px 28px 0 0}
 :root[data-theme="soft"]{
   color-scheme:light;
   /* warm cream palette: 111111 · 333333 · 777777 · BEB8AD · E6E1D7 · F6F4EE */
-  --bg:#F4F0E7; --ink:#111111; --muted:#777777; --soft:#E6E1D7; --hl:#E6E1D7;
+  --bg:#E8E5DA; --ink:#111111; --muted:#777777; --soft:#E6E1D7; --hl:#E6E1D7;
   --accent:#111111; --accent-ink:#F6F4EE; --line2:#D6D0C4; --field:#FAF8F3; --sheet:#FAF8F3;
   --shadow:0 6px 22px rgba(40,40,30,.08);
 }
@@ -450,8 +450,9 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
 .linkbtn:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
 /* Ruled lines: a thin, soft, dashed line under every line of text, like a notebook.
    Drawn from the real position of each line on the page (see drawRules), so they always sit under the text. */
-.page{--rule:color-mix(in srgb,var(--rink) 30%,var(--rbg));position:relative}
-.page > .rules{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.page{--rule:color-mix(in srgb,var(--rink) 30%,var(--rbg));position:relative;isolation:isolate}
+/* behind the text: the lines are painted under the letters (descenders of g, y, p sit on top of them) */
+.page > .rules{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:-1}
 .page > .rules i{position:absolute;display:block;height:1px;background-image:linear-gradient(to right,var(--rule) 50%,transparent 50%);background-size:6px 1px}
 /* on/off chips in Reading settings (Indent paragraphs, Ruled lines): outlined = off, filled = on */
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0 4px}
@@ -466,6 +467,11 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
 .voicerow{display:flex;gap:8px;align-items:center}
 .voicerow .selwrap{flex:1;min-width:0}
 .voicerow .step{flex:none}
+/* Soft theme: textured paper (like cold-pressed watercolour paper): a noise height-map lit from the top-left, so the grain looks embossed. One tiny SVG pattern, no image files */
+:root{--paper:none}
+:root[data-theme="soft"]{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.11' numOctaves='4' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.2' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='235' elevation='50'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix values='1.08 0 0 0 0 1.08 0 0 0 0 1.08 0 0 0 0 0 0 0 0 .3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E")}
+/* reading pages only (the library and the settings sheets stay plain) */
+[data-theme="soft"] body[data-view="reader"],[data-theme="soft"] .vp,[data-theme="soft"] .status,[data-theme="soft"] .rbar,[data-theme="soft"] .tts{background-image:var(--paper)}
 </style>
 </head>
 <body data-view="library">
