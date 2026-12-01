@@ -32,14 +32,15 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]):not([data-theme="soft"]){
     color-scheme:dark;
-    --bg:#000000; --ink:#FFFFFF; --muted:#CFCFCF; --soft:#5C5C5C; --hl:#3D3D3D;
-    --accent:#FFFFFF; --accent-ink:#000000;
+    /* dark: Smoky Black background, Bone text */
+    --bg:#11120D; --ink:#D8CFBC; --muted:#A39A88; --soft:#45443B; --hl:#2E2F27;
+    --accent:#D8CFBC; --accent-ink:#11120D;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#000000; --ink:#FFFFFF; --muted:#CFCFCF; --soft:#5C5C5C; --hl:#3D3D3D;
-  --accent:#FFFFFF; --accent-ink:#000000;
+  --bg:#11120D; --ink:#D8CFBC; --muted:#A39A88; --soft:#45443B; --hl:#2E2F27;
+  --accent:#D8CFBC; --accent-ink:#11120D;
 }
 *,*::before,*::after{box-sizing:inherit;transition:none !important;animation:none !important}
 html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-tap-highlight-color:transparent}
@@ -49,8 +50,8 @@ body{
   --rbg:var(--bg); --rink:var(--ink); --rmuted:var(--muted); --rhl:var(--hl);
 }
 body[data-rt="paper"]{--rbg:#FFFFFF;--rink:#000000;--rmuted:#333333;--rhl:#D4D4D4}
-body[data-rt="invert"]{--rbg:#000000;--rink:#FFFFFF;--rmuted:#CFCFCF;--rhl:#3D3D3D}
-body[data-rt="soft"]{--rbg:#E2DED1;--rink:#111111;--rmuted:#6F6A60;--rhl:#DAD2C1}
+body[data-rt="invert"]{--rbg:#11120D;--rink:#D8CFBC;--rmuted:#A39A88;--rhl:#2E2F27}
+body[data-rt="soft"]{--rbg:#D8CFBC;--rink:#11120D;--rmuted:#565449;--rhl:#C9BFA9}
 body[data-view="reader"]{overflow:hidden;background:var(--rbg)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 body[data-view="reader"]::before{background:var(--rbg)}
@@ -335,9 +336,10 @@ dialog{border-radius:28px 28px 0 0}
 :root[data-theme="soft"]{
   color-scheme:light;
   /* warm cream palette: 111111 · 333333 · 777777 · BEB8AD · E6E1D7 · F6F4EE */
-  --bg:#E8E5DA; --ink:#111111; --muted:#777777; --soft:#E6E1D7; --hl:#E6E1D7;
-  --accent:#111111; --accent-ink:#F6F4EE; --line2:#D6D0C4; --field:#FAF8F3; --sheet:#FAF8F3;
-  --shadow:0 6px 22px rgba(40,40,30,.08);
+  /* palette: Smoky Black #11120D · Olive Drab #565449 · Bone #D8CFBC · Floral White #FFFBF4 */
+  --bg:#D8CFBC; --ink:#11120D; --muted:#565449; --soft:#C6BCA7; --hl:#C9BFA9;
+  --accent:#11120D; --accent-ink:#FFFBF4; --line2:#B8AE98; --field:#FFFBF4; --sheet:#FFFBF4;
+  --shadow:0 6px 22px rgba(17,18,13,.10);
 }
 [data-theme="soft"] .btn{border-width:1px;border-color:var(--line2);border-radius:999px;background:transparent}
 [data-theme="soft"] .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -387,7 +389,7 @@ dialog{border-radius:28px 28px 0 0}
 [data-theme="soft"] .prog .bar i,[data-theme="soft"] .cbar i{background:var(--ink)}
 [data-theme="soft"] .cstar{background:radial-gradient(circle, var(--sheet) 0 14.4px, transparent 14.9px);color:var(--ink)}
 [data-theme="soft"] .tag{background:var(--sheet);color:var(--ink);border-color:var(--ink)}
-[data-theme="soft"] dialog .field input,[data-theme="soft"] dialog .field select,[data-theme="soft"] dialog .field textarea,[data-theme="soft"] dialog .fontbtn{background:#ECE7DD}
+[data-theme="soft"] dialog .field input,[data-theme="soft"] dialog .field select,[data-theme="soft"] dialog .field textarea,[data-theme="soft"] dialog .fontbtn{background:#F1EADC}
 /* Segmented controls (List|Grid, Theme): a pill track with a pill-shaped selected item, no divider lines */
 .seg{padding:3px;gap:2px;overflow:visible;align-items:center}
 .seg button{border-radius:999px;border:0 !important}
