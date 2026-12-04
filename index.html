@@ -197,7 +197,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .status button .ri{width:18.7px;height:18.7px}
 .status button:focus-visible{outline:2.5px solid var(--rink);outline-offset:-2.5px}
 /* Low-contrast bottom bar so it doesn't compete with the text */
-.status{color:color-mix(in srgb,var(--rink) 40%,var(--rbg));border-top-color:color-mix(in srgb,var(--rink) 30%,var(--rbg));padding-left:20.4px;padding-right:11.9px}
+.status{color:color-mix(in srgb,var(--rink) 50%,var(--rbg));border-top-color:color-mix(in srgb,var(--rink) 30%,var(--rbg));padding-left:20.4px;padding-right:11.9px}
 .status .sc{flex:1;min-width:0;display:flex;white-space:nowrap}
 .status .st{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .status .sch{flex:none;white-space:pre;padding-right:10.2px}
@@ -424,7 +424,7 @@ dialog .fontbtn,dialog .field input,dialog .field select{min-height:39.1px}
 /* Bottom bar divider = mini progress bar: read part ─ ◆ ─ rest of the book, faint like the bar */
 .status{border-top-color:transparent !important}
 .sprog{position:absolute;left:20.4px;right:11.9px;top:-5px;height:10px;display:flex;align-items:center;gap:5px;pointer-events:none;--p:0}
-.sprog i{display:block;height:1px;border-radius:1px;background:currentColor}
+.sprog i{display:block;height:1px;border-radius:1px;background:color-mix(in srgb,var(--rink) 30%,var(--rbg))} /* progress line 30%; the ✿ follows the footer (50%) */
 .sprog .a{flex:none;width:calc((100% - 20px) * var(--p))}
 .sprog .c{flex:1 1 0;min-width:0}
 .sprog .d{flex:none;display:block;width:10px;height:10px}
