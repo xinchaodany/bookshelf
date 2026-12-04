@@ -460,7 +460,7 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
 .linkbtn:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
 /* Ruled lines: a thin, soft, dashed line under every line of text, like a notebook.
    Drawn from the real position of each line on the page (see drawRules), so they always sit under the text. */
-.page{--rule:color-mix(in srgb,var(--rink) 40%,var(--rbg));position:relative;isolation:isolate}
+.page{--rule:color-mix(in srgb,var(--rink) 50%,var(--rbg));position:relative;isolation:isolate}
 /* behind the text: the lines are painted under the letters (descenders of g, y, p sit on top of them) */
 .page > .rules{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:-1}
 .page > .rules i{position:absolute;display:block;height:1px;background-image:linear-gradient(to right,var(--rule) 50%,transparent 50%);background-size:6px 1px}
