@@ -310,7 +310,7 @@ body{max-width:824px;margin:0 auto}
 .fab{right:calc(var(--side) + 15.3px)}
 /* never let the header push buttons off-screen on narrow phones */
 .top-row .brand{min-width:0;white-space:nowrap;overflow:hidden}
-.top-row .brand span{overflow:hidden;text-overflow:ellipsis}
+.top-row .brand span{overflow:hidden;text-overflow:ellipsis;line-height:1.35;padding:1px 0 3px} /* room for the tail of y, g, p */
 .top-row .seg,.top-row .btn{flex:none}
 /* narrow screens: show only the logo, not the "Bookshelf" wordmark */
 @media (max-width:400px){.top-row .brand span{display:none}}

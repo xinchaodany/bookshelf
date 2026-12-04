@@ -1,7 +1,7 @@
 {
   "id": "?app=fullscreen",
-  "name": "Bookshelf · Tủ sách",
-  "short_name": "Tủ sách",
+  "name": "Myshelf",
+  "short_name": "Myshelf",
   "start_url": "./?app=fullscreen",
   "scope": "./",
   "display": "fullscreen",
