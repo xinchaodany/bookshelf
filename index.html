@@ -50,7 +50,7 @@ body{
 }
 body[data-rt="paper"]{--rbg:#FFFFFF;--rink:#000000;--rmuted:#333333;--rhl:#D4D4D4}
 body[data-rt="invert"]{--rbg:#11120D;--rink:#D8CFBC;--rmuted:#A39A88;--rhl:#2E2F27}
-body[data-rt="soft"]{--rbg:#D8CFBC;--rink:#11120D;--rmuted:#565449;--rhl:#C9BFA9}
+body[data-rt="soft"]{--rbg:#C2D8C4;--rink:#222222;--rmuted:#4A564C;--rhl:#B0C8B2}
 body[data-view="reader"]{overflow:hidden;background:var(--rbg)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat);z-index:30;background:var(--bg)}
 body[data-view="reader"]::before{background:var(--rbg)}
@@ -335,10 +335,11 @@ dialog{border-radius:28px 28px 0 0}
 :root[data-theme="soft"]{
   color-scheme:light;
   /* warm cream palette: 111111 · 333333 · 777777 · BEB8AD · E6E1D7 · F6F4EE */
-  /* palette: Smoky Black #11120D · Olive Drab #565449 · Bone #D8CFBC · Floral White #FFFBF4 */
-  --bg:#D8CFBC; --ink:#11120D; --muted:#565449; --soft:#C6BCA7; --hl:#C9BFA9;
-  --accent:#11120D; --accent-ink:#FFFBF4; --line2:#B8AE98; --field:#FFFBF4; --sheet:#FFFBF4;
-  --shadow:0 6px 22px rgba(17,18,13,.10);
+  /* previous palette: Smoky Black #11120D · Olive Drab #565449 · Bone #D8CFBC · Floral White #FFFBF4 */
+  /* palette: Matcha Mist #C2D8C4 · Dusty Coal #222222 (+ derived Moss Grey #4A564C · Mint White #F3F8F3) */
+  --bg:#C2D8C4; --ink:#222222; --muted:#4A564C; --soft:#ADC5AF; --hl:#B0C8B2;
+  --accent:#222222; --accent-ink:#F3F8F3; --line2:#9CB49F; --field:#F3F8F3; --sheet:#F3F8F3;
+  --shadow:0 6px 22px rgba(34,34,34,.10);
 }
 [data-theme="soft"] .btn{border-width:1px;border-color:var(--line2);border-radius:999px;background:transparent}
 [data-theme="soft"] .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
