@@ -221,6 +221,14 @@ body.fabopen .toast{bottom:calc(32.3px + 15.3px + 51px + 71.4px + var(--sab))}
   background:var(--rink);color:var(--rbg);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
 .fab .ri{width:22.1px;height:22.1px}
 .fab:focus-visible{outline:2.5px solid var(--rink);outline-offset:2.5px}
+/* Read-aloud FAB: shown while listening (or paused mid-listen) — Play/Pause | Open menu */
+.ttspill{position:fixed;right:15.3px;bottom:calc(32.3px + 15.3px + var(--sab));z-index:6;display:flex;flex-direction:column;align-items:center;gap:10.2px}
+.ttspill[hidden]{display:none}
+.ttspill button{all:unset;box-sizing:border-box;width:51px;height:51px;display:grid;place-items:center;cursor:pointer;border-radius:50%;touch-action:manipulation;background:var(--rbg);color:var(--rink);border:2px solid var(--rink)} /* outline buttons */
+.ttspill button:focus-visible{outline:2.5px solid var(--rink);outline-offset:2.5px}
+.ttspill .ri{width:22.1px;height:22.1px}
+body.listening .toast{bottom:calc(32.3px + 15.3px + 112.2px + 11.9px + var(--sab))}
+.ttspill .sep{display:none}
 .chrome{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;color:var(--rink)}
 .chrome .btn{border-color:var(--rink);color:var(--rink);background:var(--rbg)}
 .chrome .btn.primary{background:var(--rink);color:var(--rbg)}
@@ -307,7 +315,7 @@ dialog::backdrop{background:rgba(0,0,0,.4)}
 :root{--side:max(0px, calc((100vw - 824px) / 2))}
 body{max-width:824px;margin:0 auto}
 .vp,.status,.chrome{left:var(--side);right:var(--side)}
-.fab{right:calc(var(--side) + 15.3px)}
+.fab,.ttspill{right:calc(var(--side) + 15.3px)}
 /* never let the header push buttons off-screen on narrow phones */
 .top-row .brand{min-width:0;white-space:nowrap;overflow:hidden}
 .top-row .brand span{overflow:hidden;text-overflow:ellipsis;line-height:1.35;padding:1px 0 3px} /* room for the tail of y, g, p */
@@ -386,6 +394,7 @@ dialog{border-radius:28px 28px 0 0}
 [data-theme="soft"] .now{border:1px solid var(--line2);background:var(--sheet);box-shadow:var(--shadow)}
 [data-theme="soft"] .nowhead,[data-theme="soft"] .count{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
 [data-theme="soft"] .fab{background:var(--accent);color:var(--accent-ink);box-shadow:var(--shadow)}
+[data-theme="soft"] .ttspill button{background:var(--rbg);color:var(--rink);border-color:var(--rink)}
 [data-theme="soft"] .fabbar{background:var(--sheet);color:var(--ink);border:1px solid var(--line2);box-shadow:var(--shadow)}
 [data-theme="soft"] .fabbar #fbPlay{background:var(--accent);color:var(--accent-ink);border-radius:50%;width:48px;height:48px}
 [data-theme="soft"] .prog .bar i,[data-theme="soft"] .cbar i{background:var(--ink)}
@@ -546,6 +555,7 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
     <span class="sc"><span class="sclock" id="stChap"></span><span class="st" id="stTitle"></span></span>
     <span class="sp" id="stPage"></span>
   </div>
+  <div class="ttspill" id="ttsPill" role="toolbar" data-ia="playback" hidden><button type="button" id="tpPlay"></button><span class="sep" aria-hidden="true"></span><button type="button" id="tpMenu" data-ia="menu"><i data-ic="menu-line"></i></button></div>
   <button type="button" class="fab" id="ttsFab" data-ia="playback" aria-expanded="false" hidden></button>
   <div class="fabbar" id="fabBar" role="toolbar" data-ia="playback" hidden>
     <button type="button" id="fbPlay"></button>
@@ -1986,7 +1996,14 @@ function updateFab(){
   f.replaceChildren(icon('headphone-fill'));
   document.body.classList.toggle('fabopen', show && fabOpen);
   const pb = $('#fbPlay'); pb.replaceChildren(icon(tts.on ? 'pause-fill' : 'play-fill')); pb.setAttribute('aria-label', t(tts.on ? 'pause' : 'listen'));
+  /* listening FAB: visible while read-aloud is playing or paused mid-way; hidden while the menu is open */
+  const pill = $('#ttsPill'), listening = !!cur && (tts.on || tts.para != null);
+  pill.hidden = !listening || !$('#chrome').hidden;
+  document.body.classList.toggle('listening', !pill.hidden);
+  const tp = $('#tpPlay'); tp.replaceChildren(icon(tts.on ? 'pause-fill' : 'play-fill')); tp.setAttribute('aria-label', t(tts.on ? 'pause' : 'resume'));
 }
+$('#tpPlay').onclick = e => { e.stopPropagation(); toggleTTS(); };
+$('#tpMenu').onclick = e => { e.stopPropagation(); showChrome(true); };
 function stepRate(d){
   const [lo, hi, st] = LIM.rate;
   prefs.rate = Math.round(Math.min(hi, Math.max(lo, prefs.rate + st * d)) * 10) / 10;
