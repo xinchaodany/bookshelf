@@ -187,7 +187,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .page.indent h2 + p{text-indent:0}
 .page h2{font-size:1.3em;line-height:1.25;margin:0 0 .8em;font-weight:700;break-after:avoid}
 .page p + h2{margin-top:1.2em}
-.page .reading{background:var(--rhl);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* paragraph being read aloud: a thin bar in the left margin instead of a grey fill
+   (a big grey block made the Palma's e-ink screen flash black at every new paragraph) */
+.page .reading{position:relative}
+.page .reading::before{content:"";position:absolute;top:.25em;bottom:.25em;left:calc(-0.5 * var(--mx,18.7px) - 1.5px);width:3px;border-radius:2px;background:var(--rink)}
 .endnote{break-before:column;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15.3px;height:100%;text-align:center;font-family:var(--ui);font-size:13.6px}
 .endnote p{margin:0;font-family:var(--serif);font-size:18.7px;font-weight:700}
 .endnote .btn{border-color:var(--rink);color:var(--rink);background:var(--rbg);white-space:normal;padding:8.5px 13.6px;max-width:100%}
