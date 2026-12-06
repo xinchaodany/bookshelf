@@ -6,7 +6,7 @@
 <title>Myshelf</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Serif:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Serif:ital,wght@0,100..900;1,100..900&display=swap">
 <script src="jszip.min.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -179,7 +179,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .vp{position:fixed;left:0;right:0;top:var(--sat);bottom:calc(32.3px + env(safe-area-inset-bottom,0px));overflow:hidden;background:var(--rbg);color:var(--rink);touch-action:manipulation}
 .page{height:100%;width:100%;padding:22.1px var(--mx,18.7px) 11px;
   column-width:calc(var(--pw,306px) - 2 * var(--mx,18.7px));column-gap:calc(2 * var(--mx,18.7px));column-fill:auto;
-  font-family:var(--rfont,var(--serif));font-size:var(--rsize,17px);line-height:var(--rlh,1.6);letter-spacing:var(--rls,0);font-weight:var(--rw,400);overflow-wrap:break-word;hyphens:auto}
+  font-family:var(--rfont,var(--serif));font-size:var(--rsize,17px);line-height:var(--rlh,1.6);letter-spacing:var(--rls,0);font-weight:var(--rw,400);-webkit-text-stroke:var(--rstroke,0) currentColor;overflow-wrap:break-word;hyphens:auto}
 .page p{margin:0 0 .75em;orphans:2;widows:2}
 /* optional book-style paragraphs: first-line indent, no gap between paragraphs */
 .page.indent p{text-indent:1.6em;margin-bottom:.15em}
@@ -624,11 +624,13 @@ body.scrollmode .endnote{break-before:auto;height:auto;padding:36px 0}
     <div class="srow"><span class="slabel" data-i="size"></span>
       <div class="step"><button type="button" data-step="size:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="sizeOut"></output><button type="button" data-step="size:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
     <div class="srow"><span class="slabel" data-i="spacing"></span>
-      <div class="step"><button type="button" data-step="lh:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="lhOut"></output><button type="button" data-step="lh:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
+      <div class="step"><button type="button" data-step="lhl:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="lhOut"></output><button type="button" data-step="lhl:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
     <div class="srow"><span class="slabel" data-i="letterSp"></span>
-      <div class="step"><button type="button" data-step="ls:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="lsOut"></output><button type="button" data-step="ls:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
+      <div class="step"><button type="button" data-step="lsl:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="lsOut"></output><button type="button" data-step="lsl:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
+    <div class="srow"><span class="slabel" data-i="weight"></span>
+      <div class="step"><button type="button" data-step="wl:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="fwOut"></output><button type="button" data-step="wl:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
     <div class="srow"><span class="slabel" data-i="margins"></span>
-      <div class="step"><button type="button" data-step="mx:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="mxOut"></output><button type="button" data-step="mx:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
+      <div class="step"><button type="button" data-step="mxl:-1" aria-label="−"><i data-ic="subtract-line"></i></button><output id="mxOut"></output><button type="button" data-step="mxl:1" aria-label="+"><i data-ic="add-line"></i></button></div></div>
     <div class="srow" hidden><span class="slabel" data-i="darker"></span><button class="btn icon" type="button" id="boldBtn" data-ia="darker"><i data-ic="bold"></i></button></div>
     <div class="field"><span data-i="voice" id="voiceLbl"></span>
       <div class="voicerow"><span class="selwrap"><select id="voiceSel" aria-labelledby="voiceLbl"></select><i data-ic="arrow-down-s-line"></i></span>
@@ -677,7 +679,7 @@ const I18N = {
     langEn:'English', langVi:'Vietnamese', langOther:'Other',
     library:'Library', chapters:'Chapters', settings:'Reading settings', close:'Close', menu:'Menu',
     font:'Font', addFont:'Upload a font (.ttf, .otf, .woff)', yourFonts:'Your fonts', remove:'Remove',
-    size:'Text size', spacing:'Line spacing', letterSp:'Letter spacing', margins:'Margins', darker:'Darker text', page:'Theme',
+    size:'Text size', spacing:'Line spacing', letterSp:'Letter spacing', weight:'Font weight', margins:'Margins', darker:'Darker text', page:'Theme',
     tAuto:'Auto', tPaper:'Light', tInvert:'Dark', tSoft:'Soft', uiLangLabel:'Interface language',
     sysSerif:'System serif', sysSans:'System sans-serif',
     fontHint:'Check that Vietnamese marks display correctly before choosing a font.',
@@ -706,7 +708,7 @@ const I18N = {
     langEn:'Tiếng Anh', langVi:'Tiếng Việt', langOther:'Khác',
     library:'Thư viện', chapters:'Mục lục', settings:'Cài đặt đọc', close:'Đóng', menu:'Menu',
     font:'Phông chữ', addFont:'Tải phông lên (.ttf, .otf, .woff)', yourFonts:'Phông của bạn', remove:'Gỡ',
-    size:'Cỡ chữ', spacing:'Giãn dòng', margins:'Lề trang', darker:'Chữ đậm hơn', page:'Màu trang',
+    size:'Cỡ chữ', spacing:'Giãn dòng', letterSp:'Giãn chữ', weight:'Độ đậm', margins:'Lề trang', darker:'Chữ đậm hơn', page:'Màu trang',
     tAuto:'Tự động', tPaper:'Nền trắng', tInvert:'Đảo màu', uiLangLabel:'Ngôn ngữ giao diện',
     sysSerif:'Có chân (hệ thống)', sysSans:'Không chân (hệ thống)',
     fontHint:'Hãy kiểm tra phông hiển thị đúng dấu tiếng Việt trước khi chọn.',
@@ -1409,12 +1411,18 @@ const BUILTIN = [
   { v:'sys-serif', n:'sysSerif', css:'Georgia, "Times New Roman", serif', i:true },
   { v:'sys-sans', n:'sysSans', css:'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', i:true }
 ];
-const LIM = { size:[11, 28, 1], lh:[1.2, 2.2, 0.1], ls:[0.8, 1.5, 0.05], mx:[6, 38, 2], rate:[0.5, 2.5, 0.1], uiScale:[60, 120, 10] };
+const LIM = { size:[11, 28, 1], lh:[1.2, 2.2, 0.1], ls:[0.8, 1.5, 0.05], wl:[1, 5, 1], lhl:[1, 5, 1], lsl:[1, 5, 1], mxl:[1, 5, 1], mx:[6, 38, 2], rate:[0.5, 2.5, 0.1], uiScale:[60, 120, 10] };
 let userFonts = [], fontsLoaded = false;
-let prefs = Object.assign({ font:'Literata', size:17, lh:1.6, ls:1, mx:19, vol:'minus', bold:false, rt:'auto', rate:1, bg:true, fs:false, uiScale:80 }, store.get('prefs', {}));
+let prefs = Object.assign({ font:'Literata', size:17, lh:1.6, ls:1, wl:3, mx:19, vol:'minus', bold:false, rt:'auto', rate:1, bg:true, fs:false, uiScale:80 }, store.get('prefs', {}));
 if (prefs.rt === 'sepia') prefs.rt = 'paper';
 if (prefs.rt === 'night') prefs.rt = 'invert';
 prefs.bold = false; /* "Darker text" option removed */
+/* Line spacing, letter spacing and margins are 1–5 levels (3 = default); the real values are derived from them. */
+const LV = { lh:[1.3, 1.45, 1.6, 1.8, 2.0], ls:[0.9, 0.95, 1, 1.08, 1.16], mx:[8, 13, 19, 26, 34] };
+const nearLv = (k, v) => { const a = LV[k]; let b = 0; a.forEach((x, i) => { if (Math.abs(x - v) < Math.abs(a[b] - v)) b = i; }); return b + 1; };
+for (const k of ['lh', 'ls', 'mx']) if (!prefs[k + 'l']) prefs[k + 'l'] = nearLv(k, prefs[k] ?? LV[k][2]);
+const syncLv = () => { for (const k of ['lh', 'ls', 'mx']) prefs[k] = LV[k][prefs[k + 'l'] - 1]; };
+syncLv();
 prefs.bg = false; /* "Keep TTS with screen off" hidden for now: it didn't keep reading on the Palma */
 /* One-time switch to the new 80% default app size (can still be changed in Aa > App size) */
 /* Everything is now drawn at the old 80% size directly (no page zooming), on every device.
@@ -1504,6 +1512,7 @@ function renderFontOptions(){
 }
 function openFontList(on){ $('#fontList').hidden = !on; $('#fontBtn').setAttribute('aria-expanded', on); }
 function applyPrefs(){
+  syncLv();
   const pg = $('#page');
   pg.style.setProperty('--rfont', fontCss(prefs.font));
   pg.style.setProperty('--rsize', prefs.size + 'px');
@@ -1511,9 +1520,13 @@ function applyPrefs(){
   /* Letter spacing: 1 = the font's normal spacing; each 0.05 step adds or removes 0.0125em between letters (0.8 = a little tighter, 1.5 = airy) */
   pg.style.setProperty('--rls', ((prefs.ls ?? 1) - 1) / 4 + 'em');
   pg.style.setProperty('--mx', prefs.mx + 'px');
-  pg.style.setProperty('--rw', prefs.bold ? 550 : 400);
-  const pv = $('#preview'); pv.style.fontFamily = fontCss(prefs.font); pv.style.fontWeight = prefs.bold ? 550 : 400;
-  $('#sizeOut').textContent = prefs.size; $('#lhOut').textContent = Number(prefs.lh).toFixed(1); $('#lsOut').textContent = Number(prefs.ls ?? 1).toFixed(2).replace(/0$/, ''); $('#mxOut').textContent = prefs.mx;
+  /* Font weight 1–5 (3 = normal). Fonts with real weights use them; other fonts (yours, system) get a thin outline to look heavier. */
+  const wl = prefs.wl || 3, realW = ['Literata', 'Noto Serif', 'Lora', 'Be Vietnam Pro'].includes(prefs.font);
+  const wNum = [300, 350, 400, 500, 600][wl - 1];
+  pg.style.setProperty('--rw', realW || wl < 3 ? wNum : 400);
+  pg.style.setProperty('--rstroke', !realW && wl > 3 ? (wl === 4 ? '0.018em' : '0.036em') : '0');
+  const pv = $('#preview'); pv.style.fontFamily = fontCss(prefs.font); pv.style.fontWeight = wNum;
+  $('#sizeOut').textContent = prefs.size; $('#lhOut').textContent = prefs.lhl; $('#lsOut').textContent = prefs.lsl; $('#mxOut').textContent = prefs.mxl; $('#fwOut').textContent = wl;
   $('#scaleOut').textContent = prefs.uiScale + '%'; applyScale();
   $('#boldBtn').setAttribute('aria-pressed', prefs.bold);
   $('#indentBtn').setAttribute('aria-pressed', !!prefs.indent);
@@ -1739,7 +1752,7 @@ function layout(anchor, off = 0){
    screen size and reading settings; the result is saved so it's instant next time. */
 let measureToken = 0, fontGen = 0;
 const chapChars = c => c.chars ??= c.blocks.reduce((s, b) => s + (b.x || '').length + (b.k === 'img' ? 400 : 0), 0);
-function layoutSig(){ return [vp.clientWidth, vp.clientHeight, prefs.font, prefs.size, prefs.lh, prefs.ls, prefs.mx, prefs.bold, !!prefs.indent, pg.classList.contains('sidegap'), scrollMode() ? 'scroll' : 'paged', fontGen].join('|'); }
+function layoutSig(){ return [vp.clientWidth, vp.clientHeight, prefs.font, prefs.size, prefs.lh, prefs.ls, prefs.wl, prefs.mx, prefs.bold, !!prefs.indent, pg.classList.contains('sidegap'), scrollMode() ? 'scroll' : 'paged', fontGen].join('|'); }
 function ensurePageCounts(){
   /* page counts only make sense for Paged mode: in Scrolling mode every chapter would measure as 1 page,
      and those wrong counts used to be saved and then shown as a far-too-small book total in Paged mode */
