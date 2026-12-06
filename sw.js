@@ -1,5 +1,5 @@
 // Offline cache for Myshelf. Bump VERSION when you change any file.
-const VERSION = 'bookshelf-v195';
+const VERSION = 'bookshelf-v196';
 const CORE = ['./', './index.html', './jszip.min.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
