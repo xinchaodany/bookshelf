@@ -1962,6 +1962,12 @@ async function setFS(on, quiet){
   } catch { if (!quiet) toast(t('fsFailed')); }
 }
 document.addEventListener('fullscreenchange', () => { if (cur) relayout(); });
+/* Palma full-screen app: after the notification shade (or sometimes opening the menu) Android can keep a strip
+   reserved for its hidden status/navigation bars, so the page ends up shorter than the screen. When that is
+   detected, the next tap asks for full screen again, which hides the bars and gives the space back. */
+const fsShrunk = () => matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement
+  && canFS && screen.height - innerHeight > 8;
+document.addEventListener('pointerup', () => { if (fsShrunk()) setFS(true, true); }, true);
 
 /* taps, swipes, keys */
 let swipeStart = null, swiped = false, ttsBrowseUntil = 0;
@@ -2024,7 +2030,7 @@ $('#setBtn').onclick = () => {
   showChrome(false); $('#hintRow').hidden = true; /* font preview and its hint removed */
   if (cur) updateVoices(); /* pick up voices installed since the app opened */
   const mode = document.fullscreenElement ? 'fullscreen (browser)' : (['fullscreen', 'standalone', 'minimal-ui'].find(m => matchMedia('(display-mode: ' + m + ')').matches) || 'browser');
-  $('#dispMode').textContent = t('displayMode', { m: mode });
+  $('#dispMode').textContent = t('displayMode', { m: mode }) + ` · ${innerWidth}×${innerHeight} / ${screen.width}×${screen.height}`;
   $('#setDlg').showModal();
 };
 $('#setDlg').addEventListener('close', () => { store.set('hintSeen', true); openFontList(false); });
