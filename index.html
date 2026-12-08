@@ -1962,13 +1962,6 @@ async function setFS(on, quiet){
   } catch { if (!quiet) toast(t('fsFailed')); }
 }
 document.addEventListener('fullscreenchange', () => { if (cur) relayout(); });
-/* Palma full-screen app: after the notification shade (or sometimes opening the menu) Android can keep a strip
-   reserved for its hidden status/navigation bars, so the page ends up shorter than the screen. When that is
-   detected, the next tap asks for full screen again, which hides the bars and gives the space back. */
-const fsShrunk = () => matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement
-  && canFS && screen.height - innerHeight > 8;
-document.addEventListener('pointerup', () => { if (fsShrunk()) setFS(true, true); }, true);
-
 /* taps, swipes, keys */
 let swipeStart = null, swiped = false, ttsBrowseUntil = 0;
 vp.addEventListener('touchstart', e => { const p = e.touches[0]; swipeStart = { x: p.clientX, y: p.clientY }; swiped = false; }, { passive: true });
